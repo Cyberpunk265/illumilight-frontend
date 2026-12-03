@@ -6,45 +6,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 body{background:#050000!important}
-.media-hero{padding:40px 16px 10px;text-align:center;background:#050000}
-.media-hero h1{font-family:Cinzel,serif;font-size:42px;color:#e8d27a;letter-spacing:2px;line-height:1.05}
-.media-hero p{color:#9a9a9a;font-size:14px;margin-top:10px}
-.media-tabs{display:flex;gap:8px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:18px 14px;scrollbar-width:none}
-.media-tabs::-webkit-scrollbar{display:none}
+.media-hero{padding:40px 16px 10px;text-align:center}
+.media-hero h1{font-family:Cinzel,serif;font-size:42px;color:#e8d27a;letter-spacing:2px}
+.media-tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 14px;scrollbar-width:none}
 .media-tabs button{white-space:nowrap;background:#111;border:1px solid #2a2a2a;color:#ccc;padding:10px 18px;border-radius:99px;font-size:13px;cursor:pointer}
-.media-tabs button.active{background:linear-gradient(135deg,#e8d27a,#b89a2e);color:#000;font-weight:700;border-color:#e8d27a;box-shadow:0 0 18px rgba(232,210,122,.4)}
-#mediaGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 14px 30px;background:#050000;min-height:200px}
-.media-card{border-radius:18px;overflow:hidden;background:#0e0e0e;border:1px solid #222;position:relative;text-decoration:none;color:inherit;display:block;transition:.25s}
-.media-card:hover{border-color:#d4af37;transform:translateY(-3px);box-shadow:0 12px 30px rgba(212,175,55,.2)}
+.media-tabs button.active{background:#e8d27a;color:#000;font-weight:700}
+#mediaGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 14px 30px;min-height:200px}
+.media-card{border-radius:18px;overflow:hidden;background:#0e0e0e;border:1px solid #222;position:relative;text-decoration:none;display:block}
 .media-card img{width:100%;height:180px;object-fit:cover;display:block}
-.media-card video{width:100%;height:220px;object-fit:cover;display:block;background:#000}
 .media-card .m-info{padding:10px 12px}
-.media-card .m-info b{font-size:13px;color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.media-card .m-info b{font-size:13px;color:#fff;display:block}
 .media-card .m-info small{font-size:11px;color:#888}
-.media-card .buy-link{font-size:11px;color:#e8d27a;margin-top:6px;display:block;letter-spacing:1px}
 .media-tag{position:absolute;top:10px;left:10px;font-size:9px;letter-spacing:2px;padding:5px 9px;border-radius:99px;background:rgba(0,0,0,.75);border:1px solid rgba(212,175,55,.5);color:#f8e9a1;font-weight:700;z-index:2}
-.testi-card{grid-column:span 2;background:#0d0d00;border:1px solid #3a3000;border-radius:18px;padding:18px}
-.testi-card p{color:#e8d27a;font-style:italic;font-size:14px;line-height:1.6}
-.testi-card b{color:#fff;font-size:12px}
-.search-wrap{padding:0 14px}
-.search-wrap input{width:100%;padding:12px 16px;border-radius:12px;background:#0a0908;border:1px solid rgba(212,175,55,.25);color:#fff;outline:none}
+.buy-link{font-size:11px;color:#e8d27a;margin-top:6px;display:block}
 </style></head>
 <body>
 <header class="navbar" style="background:#050000;border-bottom:1px solid #222;">
-<a href="../index.html" class="brand"><img src="../images/illumilight-logo.png" class="brand-logo" alt="Illumilight"></a>
+<a href="../index.html" class="brand"><img src="../images/illumilight-logo.png" class="brand-logo"></a>
 <input type="checkbox" id="nav-toggle"><label for="nav-toggle" class="hamburger">☰</label>
 <nav class="nav-links"><a href="../index.html">Home</a><a href="dodis.html">DODIS</a><a href="media.html">Media</a><a href="community.html">Community</a><a href="login.html">Member Login</a></nav>
 </header>
-
 <main>
 <section class="media-hero">
 <div style="color:#e8d27a;font-size:10px;letter-spacing:4px;">✦ ILLUMINATI DISCOVER ✦</div>
-<h1>MEDIA &<br>STORIES</h1>
-<p>Images, videos and testimonies from our<br>community and DODIS distribution.</p>
+<h1>MEDIA & STORIES</h1>
+<p>From Table — Organized like DODIS.</p>
 </section>
-
-<div class="search-wrap"><input type="text" id="mediaSearch" placeholder="Search media... e.g. oil, necklace, Soweto"></div>
-
 <div class="media-tabs">
 <button class="m-filter active" data-filter="all">✦ All</button>
 <button class="m-filter" data-filter="dodis">◎ DODIS</button>
@@ -52,92 +39,62 @@ body{background:#050000!important}
 <button class="m-filter" data-filter="videos">▶ Videos</button>
 <button class="m-filter" data-filter="testimonies">❝ Testimonies</button>
 </div>
-<div id="status" style="padding:0 16px;font-size:10px;letter-spacing:3px;color:#d4af37;">SHOWING CURATED VAULT</div>
+<div id="status" style="padding:0 16px;font-size:10px;letter-spacing:3px;color:#d4af37;">LOADING TABLE...</div>
 <div id="mediaGrid"></div>
-
-<div style="text-align:center;padding:20px;"><a href="../index.html" style="color:#e8d27a;text-decoration:none;font-size:16px;">← Back to Home</a></div>
+<div style="text-align:center;padding:20px;"><a href="../index.html" style="color:#e8d27a;text-decoration:none;">← Back to Home</a></div>
 </main>
-
-<footer class="footer" style="background:#050000;border-top:1px solid #222;">
-<a href="../index.html" class="footer-brand">illum<span style="color:#e8d27a;">light</span></a>
-<p>© <span id="year"></span> ILLUMINATI • DODIS Department of Distribution</p>
-</footer>
-
 <script>
-const PROJECT_ID="6ae27aad00007b481204";const BUCKET_ID="6aff738b001323f8ed0d";const ENDPOINT="https://fra.cloud.appwrite.io/v1";
-function sUrl(id){return`${ENDPOINT}/storage/buckets/${BUCKET_ID}/files/${id}/view?project=${PROJECT_ID}`;}
-function cleanTitle(raw){
-  if(!raw) return "From The Vault";
-  let t = raw.replace(/\.(webp|jpg|jpeg|png|heic|mp4|mov)$/i, "");
-  const map = {"oil7":"Evil Eye Ritual Oil ⛧","mystic":"The Mystic Wine","neck4":"Illuminati Necklace","IMG-20261027-WA0073":"Member Delivery - CPT","IMG-20261027-WA0072":"Member Delivery","IMG-20261027-WA0071":"DODIS Drop"};
-  if(map[t]) return map[t];
-  if(t.startsWith("IMG-")) return "Member Offering ⛧";
-  if(t.startsWith("VID-")) return "DODIS Video";
-  return t.replace(/[-_]+/g, " ").replace(/\b\w/g, c=>c.toUpperCase()).trim() || "From The Vault";
-}
-function getCategory(name){
-  const n=(name||"").toLowerCase();
-  if(n.includes("vid")||n.endsWith(".mp4")) return "videos";
-  if(n.includes("oil")||n.includes("mystic")||n.includes("neck")||n.includes("testament")||n.includes("dodis")||n.includes("product")||n.includes("bottle")) return "dodis";
-  if(n.includes("img-")||n.includes("wa00")||n.includes("member")||n.includes("soweto")||n.includes("cpt")||n.includes("jhb")) return "members";
-  return "dodis";
-}
+const PROJECT_ID="6ae27aad00007b481204";
+const BUCKET_ID="6aff738b001323f8ed0d";
+const DATABASE_ID="YOUR_DATABASE_ID"; // <-- same as DODIS uses
+const TABLE_ID="media_table"; // <-- your new table name
+const ENDPOINT="https://fra.cloud.appwrite.io/v1";
 
-// CLICKABLE: link field = where it goes when tapped
+function sUrl(id){return`${ENDPOINT}/storage/buckets/${BUCKET_ID}/files/${id}/view?project=${PROJECT_ID}`;}
+
 let MEDIA_ITEMS=[
-  {type:"images", cat:"dodis", title:"Evil Eye Ritual Oil ⛧", desc:"DODIS Edition • Tap to shop", img:"../images/oil7.jpg", link:"dodis.html?product=oil7", price:"R750"},
-  {type:"images", cat:"dodis", title:"The Mystic Wine", desc:"DODIS Vault • Tap to shop", img:"../images/mystic.jpg", link:"dodis.html?product=mystic", price:"Shop Now ↗"},
-  {type:"images", cat:"dodis", title:"Illuminati Necklace", desc:"DODIS Edition • Tap to shop", img:"../images/neck4.jpg", link:"dodis.html?product=neck4", price:"Shop Now ↗"},
-  {type:"images", cat:"members", title:"Community Drop JHB", desc:"Johannesburg distribution", img:"../images/illumilight-logo.png", link:"community.html"},
-  {type:"videos", cat:"videos", title:"Unboxing the Testament", desc:"Member review", video:"https://www.w3schools.com/html/mov_bbb.mp4", link:""},
-  {type:"testimonies", cat:"testimonies", quote:"I got my Testament in 2 days in Soweto. Quality is insane, packaging is next level. This is not just a book.", name:"Thabo M. • Soweto • Verified", link:"dodis.html"},
-  {type:"testimonies", cat:"testimonies", quote:"ILL-2026 member price R650 saved me. The community is real.", name:"Sarah K. • Cape Town • Member", link:"dodis.html"},
+  {title:"Evil Eye Ritual Oil ⛧", desc:"DODIS Edition", cat:"dodis", img:"../images/oil7.jpg", link:"dodis.html?product=oil7"},
+  {title:"The Mystic Wine", desc:"DODIS Vault", cat:"dodis", img:"../images/mystic.jpg", link:"dodis.html?product=mystic"},
+  {title:"Illuminati Necklace", desc:"DODIS Edition", cat:"dodis", img:"../images/neck4.jpg", link:"dodis.html?product=neck4"},
 ];
 
-let activeM="all"; let searchQ="";
+let activeM="all";
 const grid=document.getElementById("mediaGrid");
 const statusEl=document.getElementById("status");
 
 function renderMedia(){
-  let list=MEDIA_ITEMS.filter(m=>{
-    const matchFilter = activeM==="all" || m.cat===activeM;
-    const matchSearch = !searchQ || (m.title+" "+m.desc+" "+(m.quote||"")).toLowerCase().includes(searchQ);
-    return matchFilter && matchSearch;
-  });
-  statusEl.textContent = list.length + " ITEMS • " + activeM.toUpperCase() + " • TAP DODIS TO SHOP";
-  if(list.length===0){grid.innerHTML=`<p style="grid-column:span 2;text-align:center;color:#777;padding:30px;">No ${activeM} yet.</p>`;return;}
+  let list=MEDIA_ITEMS.filter(m=>activeM==="all"||m.cat===activeM);
+  statusEl.textContent = list.length + " ITEMS • " + activeM.toUpperCase() + " • FROM TABLE";
   grid.innerHTML=list.map(m=>{
-    if(m.cat==="testimonies") return`<a href="${m.link||'dodis.html'}" class="testi-card" style="text-decoration:none;display:block"><p>"${m.quote}"</p><b>⛧ ${m.name} • Shop this story ↗</b></a>`;
-    if(m.cat==="videos") return`<div class="media-card"><span class="media-tag">▶ VIDEO</span><video controls><source src="${m.video}"></video><div class="m-info"><b>${m.title}</b><small>${m.desc}</small></div></div>`;
     const tag = m.cat==="dodis" ? "◎ DODIS • TAP TO SHOP" : "♛ MEMBER";
-    const buy = m.cat==="dodis" ? `<span class="buy-link">${m.price||'Shop Now ↗'} — View in DODIS Store</span>` : `<span class="buy-link">View Community ↗</span>`;
-    const href = m.link || "dodis.html";
-    return`<a href="${href}" class="media-card"><span class="media-tag">${tag}</span><img loading="lazy" src="${m.img}" onerror="this.src='../images/illumilight-logo.png'"><div class="m-info"><b>${m.title}</b><small>${m.desc}</small>${buy}</div></a>`;
+    return`<a href="${m.link||'dodis.html'}" class="media-card"><span class="media-tag">${tag}</span><img loading="lazy" src="${m.img}" onerror="this.src='../images/illumilight-logo.png'"><div class="m-info"><b>${m.title}</b><small>${m.desc}</small><span class="buy-link">Shop Now ↗</span></div></a>`;
   }).join("");
 }
 document.querySelectorAll(".m-filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".m-filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeM=b.dataset.filter;renderMedia();}));
-document.getElementById("mediaSearch").addEventListener("input",e=>{searchQ=e.target.value.toLowerCase();renderMedia();});
 renderMedia();
-document.getElementById("year").textContent=new Date().getFullYear();
 
-async function loadBucketImages(){
+// === LOAD FROM TABLE SAME AS DODIS ===
+async function loadFromTable(){
   try{
-    const res=await fetch(`${ENDPOINT}/storage/buckets/${BUCKET_ID}/files?project=${PROJECT_ID}&limit=100`, {signal: AbortSignal.timeout(5000)});
+    const res=await fetch(`${ENDPOINT}/databases/${DATABASE_ID}/collections/${TABLE_ID}/documents?project=${PROJECT_ID}&limit=100`);
     const data=await res.json();
-    if(data.files && data.files.length){
-      statusEl.textContent = "VAULT CONNECTED • " + data.files.length + " FILES";
-      data.files.forEach(f=>{
-        if(!MEDIA_ITEMS.find(m=>m.appwriteId===f.$id)){
-          const cat = getCategory(f.name);
-          // Make vault DODIS images clickable too
-          const link = cat==="dodis" ? `dodis.html?file=${f.$id}` : "community.html";
-          MEDIA_ITEMS.unshift({type:"images", cat:cat, title:cleanTitle(f.name), desc: cat==="dodis" ? "From DODIS Vault • Tap to shop" : "From Community Vault", img:sUrl(f.$id), appwriteId:f.$id, link:link, price:"Shop Now ↗"});
-        }
-      });
+    if(data.documents && data.documents.length){
+      // Clear hardcoded and use table only
+      MEDIA_ITEMS = data.documents.filter(d=>d.isActive!==false).map(d=>({
+        title:d.title, desc:d.desc||"From DODIS Vault", cat:d.cat||"dodis",
+        img: d.imageId ? sUrl(d.imageId) : "../images/illumilight-logo.png",
+        link: d.link || "dodis.html"
+      }));
+      statusEl.textContent = "TABLE CONNECTED • " + MEDIA_ITEMS.length + " PHOTOS";
       renderMedia();
+    } else {
+      statusEl.textContent = "TABLE EMPTY - SHOWING CURATED • ADD ROWS IN APPWRITE";
     }
-  }catch(e){ statusEl.textContent = "CURATED VAULT • TAP DODIS TO SHOP"; }
+  }catch(e){
+    statusEl.textContent = "TABLE OFFLINE - SHOWING CURATED • CHECK DATABASE ID";
+    console.log("Table error", e);
+  }
 }
-loadBucketImages();
+loadFromTable();
 </script>
 </body></html>
