@@ -13,17 +13,18 @@ body{background:#050000!important}
 .media-tabs button{white-space:nowrap;background:#111;border:1px solid #2a2a2a;color:#ccc;padding:10px 18px;border-radius:99px;font-size:13px;cursor:pointer}
 .media-tabs button.active{background:linear-gradient(135deg,#e8d27a,#b89a2e);color:#000;font-weight:700;border-color:#e8d27a;box-shadow:0 0 18px rgba(232,210,122,.4)}
 #mediaGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 14px 100px;min-height:200px}
-.media-card{border-radius:18px;overflow:hidden;background:#0e0e0e;border:1px solid #222;position:relative;text-decoration:none;display:block;transition:.25s}
-.media-card:active{transform:scale(.97);border-color:#d4af37}
-.media-card img{width:100%;height:190px;object-fit:cover;display:block;background:#fff}
+.media-card{border-radius:18px;overflow:hidden;background:#0e0e0e;border:1px solid #222;position:relative;text-decoration:none;display:block}
+.media-card img{width:100%;height:190px;object-fit:cover;display:block;background:#000}
+.media-card video{width:100%;height:220px;object-fit:cover;display:block;background:#000}
 .media-card .m-info{padding:10px 12px}
 .media-card .m-info b{font-size:13px;color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .media-card .m-info small{font-size:11px;color:#888}
-.media-tag{position:absolute;top:10px;left:10px;font-size:9px;letter-spacing:2px;padding:5px 9px;border-radius:99px;background:rgba(0,0,0,.75);border:1px solid rgba(212,175,55,.5);color:#f8e9a1;font-weight:700;z-index:2}
+.media-tag{position:absolute;top:10px;left:10px;font-size:9px;letter-spacing:2px;padding:5px 9px;border-radius:99px;background:rgba(0,0,0,.8);border:1px solid rgba(212,175,55,.5);color:#f8e9a1;font-weight:700;z-index:2}
 .buy-link{font-size:11px;color:#e8d27a;margin-top:6px;display:block}
 .testi-card{grid-column:span 2;background:#0d0d00;border:1px solid #3a3000;border-radius:18px;padding:18px;text-decoration:none;display:block}
 .testi-card p{color:#e8d27a;font-style:italic;font-size:14px;line-height:1.6}
 .testi-card b{color:#fff;font-size:12px}
+.search-wrap{padding:0 14px}.search-wrap input{width:100%;padding:12px 16px;border-radius:12px;background:#0a0908;border:1px solid rgba(212,175,55,.25);color:#fff;outline:none}
 </style></head>
 <body>
 <header class="navbar" style="background:#050000;border-bottom:1px solid #222;">
@@ -37,10 +38,11 @@ body{background:#050000!important}
 <h1>MEDIA &<br>STORIES</h1>
 <p>Images, videos and testimonies from our<br>community and DODIS distribution.</p>
 </section>
+<div class="search-wrap"><input type="text" id="mediaSearch" placeholder="Search media..."></div>
 <div class="media-tabs">
 <button class="m-filter active" data-filter="all">✦ All</button>
-<button class="m-filter" data-filter="dodis">◎ DODIS</button>
-<button class="m-filter" data-filter="members">♛ Members</button>
+<button class="m-filter" data-filter="images">◎ Images</button>
+<button class="m-filter" data-filter="videos">▶ Videos</button>
 <button class="m-filter" data-filter="testimonies">❝ Testimonies</button>
 </div>
 <div id="status" style="padding:0 16px;font-size:10px;letter-spacing:3px;color:#d4af37;">LOADING TABLE...</div>
@@ -60,69 +62,85 @@ const APPWRITE_ENDPOINT="https://fra.cloud.appwrite.io/v1";
 
 function storageUrl(f){
   if(!f) return "";
+  f=String(f).trim();
   if(f.startsWith("http")){
-    try{ const u=new URL(f); const id=u.pathname.split("/files/")[1].split("/")[0]; return`${APPWRITE_ENDPOINT}/storage/buckets/${BUCKET_ID}/files/${id}/view?project=${PROJECT_ID}`; }
-    catch(e){ return f.split("?")[0]+"?project="+PROJECT_ID; }
+    try{ const u=new URL(f); if(u.pathname.includes("/files/")){ const id=u.pathname.split("/files/")[1].split("/")[0]; return`${APPWRITE_ENDPOINT}/storage/buckets/${BUCKET_ID}/files/${id}/view?project=${PROJECT_ID}`; } return f; }
+    catch(e){ return f; }
   }
   return`${APPWRITE_ENDPOINT}/storage/buckets/${BUCKET_ID}/files/${f}/view?project=${PROJECT_ID}`;
 }
 
-// Show instantly so never blank
 let MEDIA_ITEMS=[
-  {name:"Evil Eye Ritual Oil ⛧", desc:"DODIS Edition", cat:"dodis", image:"../images/oil7.jpg", link:"dodis.html"},
-  {name:"The Mystic Wine", desc:"DODIS Vault", cat:"dodis", image:"../images/mystic.jpg", link:"dodis.html"},
-  {name:"Illuminati Necklace", desc:"DODIS Edition", cat:"dodis", image:"../images/neck4.jpg", link:"dodis.html"},
+  {name:"Evil Eye Ritual Oil ⛧", desc:"DODIS Edition • R750", cat:"images", image:"../images/oil7.jpg", link:"dodis.html", type:"image"},
+  {name:"The Mystic Wine", desc:"DODIS Vault", cat:"images", image:"../images/mystic.jpg", link:"dodis.html", type:"image"},
+  {name:"Illuminati Necklace", desc:"DODIS Edition", cat:"images", image:"../images/neck4.jpg", link:"dodis.html", type:"image"},
+  {name:"Thabo M. • Soweto", desc:"I got my Testament in 2 days in Soweto. Quality is insane.", cat:"testimonies", link:"dodis.html", type:"testimony"},
 ];
 
-let activeM="all";
+let activeM="all"; let searchQ="";
 const grid=document.getElementById("mediaGrid");
 const statusEl=document.getElementById("status");
 
 function renderMedia(){
-  let list=MEDIA_ITEMS.filter(m=>activeM==="all"||m.cat===activeM);
-  statusEl.textContent = list.length + " ITEMS • " + activeM.toUpperCase() + " • TABLE CONNECTED";
+  let list=MEDIA_ITEMS.filter(m=>{
+    const mf = activeM==="all" || m.cat===activeM;
+    const ms = !searchQ || (m.name+" "+m.desc).toLowerCase().includes(searchQ);
+    return mf && ms;
+  });
+  statusEl.textContent = list.length + " ITEMS • " + activeM.toUpperCase();
+  if(!list.length){ grid.innerHTML=`<p style="grid-column:span 2;text-align:center;color:#777;padding:30px;">No ${activeM} yet — add a row in Appwrite.</p>`; return; }
   grid.innerHTML=list.map(m=>{
-    if(m.cat==="testimonies") return`<a href="${m.link||'dodis.html'}" class="testi-card"><p>"${m.desc}"</p><b>⛧ ${m.name} • Shop ↗</b></a>`;
-    const tag = m.cat==="dodis" ? "◎ DODIS • TAP TO SHOP" : "♛ MEMBER";
-    return`<a href="${m.link||'dodis.html'}" class="media-card"><span class="media-tag">${tag}</span><img loading="lazy" src="${m.image}" onerror="this.src='../images/illumilight-logo.png'"><div class="m-info"><b>${m.name}</b><small>${m.desc}</small><span class="buy-link">View in DODIS Store ↗</span></div></a>`;
+    if(m.cat==="testimonies"){
+      return`<a href="${m.link||'dodis.html'}" class="testi-card"><p>"${m.desc}"</p><b>⛧ ${m.name} • Verified • Shop ↗</b></a>`;
+    }
+    if(m.cat==="videos"){
+      const vid = m.video ? `<video controls preload="metadata" poster="${m.image}"><source src="${m.video}"></video>` : `<img src="${m.image}">`;
+      return`<div class="media-card"><span class="media-tag">▶ VIDEO</span>${vid}<div class="m-info"><b>${m.name}</b><small>${m.desc}</small></div></div>`;
+    }
+    return`<a href="${m.link||'dodis.html'}" class="media-card"><span class="media-tag">◎ IMAGE • TAP TO SHOP</span><img loading="lazy" src="${m.image}" onerror="this.src='../images/illumilight-logo.png'"><div class="m-info"><b>${m.name}</b><small>${m.desc}</small><span class="buy-link">View in DODIS Store ↗</span></div></a>`;
   }).join("");
 }
 document.querySelectorAll(".m-filter").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll(".m-filter").forEach(x=>x.classList.remove("active"));
   b.classList.add("active"); activeM=b.dataset.filter; renderMedia();
 }));
+document.getElementById("mediaSearch").addEventListener("input",e=>{searchQ=e.target.value.toLowerCase(); renderMedia();});
 renderMedia();
 document.getElementById("year").textContent=new Date().getFullYear();
 
-// === EXACT SAME AS dodis.js ===
 async function loadMediaTable(){
   try{
-    const res=await fetch(`${APPWRITE_ENDPOINT}/tablesdb/${DATABASE_ID}/tables/${MEDIA_TABLE_ID}/rows`,{headers:{"X-Appwrite-Project":PROJECT_ID}});
+    const res=await fetch(`${APPWRITE_ENDPOINT}/tablesdb/${DATABASE_ID}/tables/${MEDIA_TABLE_ID}/rows?limit=100`,{headers:{"X-Appwrite-Project":PROJECT_ID}});
     const data=await res.json();
     const rows=data.rows||data.documents||[];
     if(rows.length){
       MEDIA_ITEMS = rows.map(doc=>{
-        let img = doc.image ? storageUrl(doc.image) : "";
+        const name = doc.name || doc.title || "From The Vault";
+        const desc = doc.description || doc.desc || doc.quote || name;
+        let rawCat = String(doc.category || doc.cat || doc.type || "images").toLowerCase().trim();
+        let videoUrl = "";
+        if(doc.video) videoUrl = storageUrl(doc.video);
+        if(doc.videoUrl) videoUrl = storageUrl(doc.videoUrl);
+
+        let cat="images"; let type="image";
+        if(rawCat.includes("testi") || rawCat.includes("quote")){ cat="testimonies"; type="testimony"; }
+        else if(rawCat.includes("video") || rawCat.includes("vid") || videoUrl || (doc.image && String(doc.image).endsWith(".mp4"))){ cat="videos"; type="video"; if(!videoUrl && doc.image) videoUrl = storageUrl(doc.image); }
+        else { cat="images"; type="image"; } // dodis, members, image, all map to images now
+
+        let img = "";
+        if(doc.image) img = storageUrl(doc.image);
         if(!img && doc.image2) img = storageUrl(doc.image2);
+        if(!img && doc.imageUrl) img = storageUrl(doc.imageUrl);
         if(!img) img = "../images/illumilight-logo.png";
-        // category handling same as dodis.js normalize
-        let c=(doc.category||"dodis").toLowerCase().trim();
-        if(c.includes("book")||c.includes("light")) c="dodis";
-        if(c.includes("member")||c.includes("community")) c="members";
-        return{
-          name:doc.name||"From The Vault",
-          desc:doc.description||doc.name||"From DODIS Vault",
-          cat:c,
-          image:img,
-          link:doc.link||"dodis.html"
-        };
+
+        return{ name, desc, cat, type, image:img, video:videoUrl, link: doc.link || "dodis.html" };
       });
-      statusEl.textContent = "TABLE CONNECTED • " + MEDIA_ITEMS.length + " PHOTOS";
+      statusEl.textContent = "TABLE CONNECTED • " + MEDIA_ITEMS.length + " ITEMS";
       renderMedia();
     } else {
-      statusEl.textContent = "TABLE EMPTY - ADD ROWS IN APPWRITE TABLE 6aff7f70...";
+      statusEl.textContent = "TABLE EMPTY - ADD ROWS IN APPWRITE";
     }
-  }catch(e){ statusEl.textContent = "TABLE OFFLINE - SHOWING CURATED • CHECK PERMISSIONS"; console.log(e); }
+  }catch(e){ statusEl.textContent = "TABLE OFFLINE - SHOWING CURATED"; console.log(e); }
 }
 loadMediaTable();
 </script>
