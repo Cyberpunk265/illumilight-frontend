@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join Newsletter | Illumilight</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.news-wrap{max-width:480px;margin:120px auto 60px;padding:32px 20px;border:1px solid rgba(212,175,55,.35);border-radius:20px;background:#0a0908;text-align:center}
+.news-wrap h1{font-family:Cinzel,serif;color:#f8e9a1;font-size:28px}
+.news-wrap p{color:#c8c0b0;font-size:14px;line-height:1.6}
+.news-wrap input[type="text"],.news-wrap input[type="email"]{width:100%;padding:13px;margin:8px 0;border:1px solid rgba(212,175,55,.3);border-radius:10px;background:#000;color:#fff}
+.consent{display:flex;gap:10px;text-align:left;font-size:13px;color:#e8d5a3;margin:14px 0;line-height:1.5}
+.consent input{width:18px;height:18px;min-width:18px;margin-top:2px}
+.news-btn{width:100%;padding:14px;background:linear-gradient(90deg,#b89432,#d4af37);border:none;border-radius:10px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="news-wrap">
+  <div style="font-size:10px;letter-spacing:3px;color:#d4af37">✦ ILLUMILIGHT UPDATES ✦</div>
+  <h1>Join Our Newsletter</h1>
+  <p>Get DODIS restocks, new products and offers. No spam. Unsubscribe anytime.</p>
+  <form action="https://YOUR-BREVO-FORM-LINK-HERE" method="POST">
+    <input type="text" name="FIRSTNAME" placeholder="Your first name" required>
+    <input type="email" name="EMAIL" placeholder="Your email address" required>
+    <label class="consent">
+      <input type="checkbox" name="OPT_IN" value="yes" required>
+      <span>I agree to receive marketing emails from Illumilight. I understand I can unsubscribe at any time.</span>
+    </label>
+    <button type="submit" class="news-btn">Subscribe</button>
+  </form>
+  <p style="font-size:11px;margin-top:16px">We only email people who opt-in via this form. Your data is never sold.</p>
+  <p><a href="index.html" style="color:#d4af37">← Back to Home</a></p>
+</div>
+</body>
+</html>
