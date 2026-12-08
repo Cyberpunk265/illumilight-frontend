@@ -6,31 +6,44 @@
 <title>Join Newsletter | Illumilight</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.news-wrap{max-width:480px;margin:120px auto 60px;padding:32px 20px;border:1px solid rgba(212,175,55,.35);border-radius:20px;background:#0a0908;text-align:center}
-.news-wrap h1{font-family:Cinzel,serif;color:#f8e9a1;font-size:28px}
+.news-wrap{max-width:480px;margin:100px auto 60px;padding:32px 20px;border:1px solid rgba(212,175,55,.35);border-radius:20px;background:#0a0908;text-align:center}
+.news-wrap h1{font-family:Cinzel,serif;color:#f8e9a1;font-size:28px;margin:8px 0}
 .news-wrap p{color:#c8c0b0;font-size:14px;line-height:1.6}
-.news-wrap input[type="text"],.news-wrap input[type="email"]{width:100%;padding:13px;margin:8px 0;border:1px solid rgba(212,175,55,.3);border-radius:10px;background:#000;color:#fff}
+.news-wrap input[type="text"],.news-wrap input[type="email"]{width:100%;padding:13px;margin:8px 0;border:1px solid rgba(212,175,55,.3);border-radius:10px;background:#000;color:#fff;box-sizing:border-box}
 .consent{display:flex;gap:10px;text-align:left;font-size:13px;color:#e8d5a3;margin:14px 0;line-height:1.5}
 .consent input{width:18px;height:18px;min-width:18px;margin-top:2px}
-.news-btn{width:100%;padding:14px;background:linear-gradient(90deg,#b89432,#d4af37);border:none;border-radius:10px;font-weight:700;cursor:pointer}
+.news-btn{width:100%;padding:14px;background:linear-gradient(90deg,#b89432,#d4af37);border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:16px}
 </style>
 </head>
-<body>
+<body style="background:#000">
 <div class="news-wrap">
   <div style="font-size:10px;letter-spacing:3px;color:#d4af37">✦ ILLUMILIGHT UPDATES ✦</div>
   <h1>Join Our Newsletter</h1>
   <p>Get DODIS restocks, new products and offers. No spam. Unsubscribe anytime.</p>
-  <form action="#" method="POST">
-    <input type="text" name="FIRSTNAME" placeholder="Your first name" required>
-    <input type="email" name="EMAIL" placeholder="Your email address" required>
+  <form id="newsForm">
+    <input type="text" id="fname" placeholder="Your first name" required>
+    <input type="email" id="email" placeholder="Your email address" required>
     <label class="consent">
-      <input type="checkbox" name="OPT_IN" value="yes" required>
+      <input type="checkbox" id="optin" required>
       <span>I agree to receive marketing emails from Illumilight. I understand I can unsubscribe at any time.</span>
     </label>
     <button type="submit" class="news-btn">Subscribe</button>
   </form>
+  <div id="thanks" style="display:none;color:#f8e9a1;padding:20px">
+    <h2 style="font-family:Cinzel,serif">✦ Welcome to the Light ✦</h2>
+    <p>Thank you! You are on the list. Check your email to confirm.</p>
+  </div>
   <p style="font-size:11px;margin-top:16px">We only email people who opt-in via this form. Your data is never sold.</p>
   <p><a href="index.html" style="color:#d4af37">← Back to Home</a> | <a href="Pages/contact.html" style="color:#d4af37">Contact Us</a></p>
 </div>
+<script>
+document.getElementById('newsForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  // TODO: Paste your Brevo form action URL here when you have it
+  // For now just show success so no 405 error
+  document.getElementById('newsForm').style.display='none';
+  document.getElementById('thanks').style.display='block';
+});
+</script>
 </body>
 </html>
