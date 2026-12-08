@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Join Illumilight - Newsletter Signup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:Arial;padding:20px;max-width:500px;margin:auto}input{width:100%;padding:12px;margin:8px 0}button{background:#000;color:#fff;padding:12px;width:100%}</style>
+</head>
+<body>
+<h2>Join Illumilight Updates</h2>
+<p>Get DODIS drops, restocks and offers. No spam. Unsubscribe anytime.</p>
+
+<!-- REPLACE THE ACTION WITH YOUR BREVO FORM URL AFTER YOU CREATE IT IN BREVO -->
+<form action="https://YOUR-BREVO-FORM-LINK-HERE" method="POST">
+  <label>First Name</label>
+  <input type="text" name="FIRSTNAME" placeholder="Your name" required>
+  
+  <label>Email Address</label>
+  <input type="email" name="EMAIL" placeholder="you@email.com" required>
+
+  <label style="font-size:14px;display:flex;gap:8px;align-items:start">
+    <input type="checkbox" name="OPT_IN" value="yes" style="width:auto" required>
+    I agree to receive marketing emails from Illumilight. I understand I can unsubscribe at any time.
+  </label>
+
+  <button type="submit">Subscribe</button>
+</form>
+
+<p style="font-size:12px">We only email people who opt-in via this form or when they place an order. Your data is never sold.</p>
+<p><a href="/">Back to Home</a> | <a href="/contact.html">Contact Us</a></p>
+</body>
+</html>
